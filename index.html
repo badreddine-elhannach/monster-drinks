@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Energy Beverage Store — Futuristic Flavor Showcase</title>
+  <meta name="description"
+    content="Professional futuristic energy drink storefront with 3D scroll storytelling, real studio product photography, flavor-synced neon animations, and persistent MAD cart." />
+  <meta property="og:title" content="Energy Beverage Store — Futuristic Flavor Showcase" />
+  <meta property="og:description"
+    content="Explore Original, Ultra White, Mango Loco, Pipeline Punch, Ultra Paradise, Zero Sugar, Ultra Violet, and Assault in MAD." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#060807" />
+
+  <!-- Typography: Barlow Condensed (Display), Plus Jakarta Sans (Body), JetBrains Mono (Prices & Specs) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#products">Skip to products</a>
+
+  <!-- ===================================================================
+         0. CUSTOM CLAW INTRO PRELOADER (Green Energy Reveal)
+         =================================================================== -->
+  <div class="claw-preloader" id="claw-preloader" aria-hidden="true">
+    <div class="preloader-energy-wave"></div>
+    <div class="preloader-center">
+      <svg class="preloader-claw-svg" width="116" height="132" viewBox="0 0 116 132" fill="none">
+        <path class="claw-slash claw-slash-1"
+          d="M22 14 C28 18, 34 26, 33 42 L29 112 C28 118, 22 118, 20 108 L16 32 C15 22, 18 14, 22 14 Z" />
+        <path class="claw-slash claw-slash-2"
+          d="M55 6 C62 10, 68 20, 67 38 L61 122 C60 128, 53 128, 51 118 L48 26 C47 16, 51 6, 55 6 Z" />
+        <path class="claw-slash claw-slash-3"
+          d="M89 16 C96 20, 101 28, 99 44 L93 110 C92 116, 86 116, 84 106 L81 34 C80 24, 85 16, 89 16 Z" />
+      </svg>
+      <div class="preloader-brand">BEAST VAULT</div>
+      <div class="preloader-bar"><span class="preloader-bar-fill"></span></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+         1. TOP NAVIGATION BAR
+         =================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-wordmark" aria-label="Beast Vault Home">
+        <svg class="brand-mark-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 3L8.5 5.5L7.2 20.5L4.5 17.5L5 3Z" fill="currentColor" />
+          <path d="M10.5 2L14 4.2L12.6 22L9.8 19L10.5 2Z" fill="currentColor" />
+          <path d="M16 3.5L19.5 5.8L18.2 19.5L15.4 16.8L16 3.5Z" fill="currentColor" />
+        </svg>
+        <span>BEAST VAULT</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#products" class="nav-link">Products</a>
+        <a href="#about" class="nav-link">About</a>
+        <button type="button" class="nav-link nav-link-btn" id="adminNavBtn" aria-controls="admin-modal">
+          Admin
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="auth-nav-group" id="authNavGuest">
+          <button type="button" class="header-auth-btn" id="loginNavBtn">Login</button>
+          <button type="button" class="header-auth-btn header-auth-btn--accent" id="registerNavBtn">
+            Register
+          </button>
+        </div>
+
+        <div class="auth-user-group" id="authNavUser" hidden>
+          <span class="auth-user-name" id="authUserName">Account</span>
+          <button type="button" class="header-auth-btn" id="logoutNavBtn">Logout</button>
+        </div>
+
+        <button type="button" class="cart-trigger-btn" id="cartBtn" aria-label="Open shopping cart"
+          aria-controls="cartSidebar" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span>Cart</span>
+          <span class="cart-count-badge" id="cartCount">0</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="mobile-nav-panel">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-panel" id="mobile-nav-panel" hidden>
+      <a href="#home" class="mobile-nav-link">Home</a>
+      <a href="#products" class="mobile-nav-link">Products</a>
+      <a href="#about" class="mobile-nav-link">About</a>
+      <button type="button" class="mobile-nav-link mobile-nav-action" id="mobileAdminBtn">
+        Admin Panel
+      </button>
+      <div class="mobile-auth-row" id="mobileAuthGuest">
+        <button type="button" class="btn btn-ghost btn-sm" id="mobileLoginBtn">Login</button>
+        <button type="button" class="btn btn-primary btn-sm" id="mobileRegisterBtn">
+          Register
+        </button>
+      </div>
+      <div class="mobile-auth-row" id="mobileAuthUser" hidden>
+        <span class="auth-user-name" id="mobileAuthUserName">Account</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="mobileLogoutBtn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+           2. CINEMATIC HERO + SCROLL STORYTELLING SHOWCASE
+           =================================================================== -->
+    <section class="hero-story-section" id="home">
+      <div class="hero-sticky-viewport" id="hero-sticky-viewport">
+        <!-- Dynamic Atmosphere: Gradients, Beams, Smoke, Particles -->
+        <div class="hero-atmosphere" aria-hidden="true">
+          <div class="hero-gradient-shift"></div>
+          <div class="hero-light-beam beam-left"></div>
+          <div class="hero-light-beam beam-center"></div>
+          <div class="hero-light-beam beam-right"></div>
+          <div class="hero-smoke-layer">
+            <div class="smoke-plume smoke-plume-1"></div>
+            <div class="smoke-plume smoke-plume-2"></div>
+            <div class="smoke-plume smoke-plume-3"></div>
+          </div>
+          <canvas id="hero-particles" class="hero-particles"></canvas>
+        </div>
+
+        <div class="container hero-stage-grid">
+          <!-- Top Intro Copy -->
+          <div class="hero-intro-header" id="hero-intro-header">
+            <p class="hero-kicker">UNLEASH THE BEAST · 500 ML CHILLED COLLECTION</p>
+            <h1 class="hero-title">
+              Feel The <span class="neon-glow-text">Energy</span>
+            </h1>
+            <p class="hero-subtitle">
+              Discover your favorite energy flavors. Scroll to rotate the can 360° into the live
+              showcase or switch flavors below.
+            </p>
+          </div>
+
+          <!-- Centered 3D Can Corridor (Scrolls Center -> Left + 360° RotateY + Scale) -->
+          <div class="hero-can-corridor" id="hero-can-corridor">
+            <div class="can-energy-waves" aria-hidden="true">
+              <span class="energy-wave wave-1"></span>
+              <span class="energy-wave wave-2"></span>
+              <span class="energy-wave wave-3"></span>
+            </div>
+            <div class="hero-aura-disc" aria-hidden="true"></div>
+
+            <div class="hero-can-3d-rig" id="hero-can-3d-rig">
+              <div class="hero-can-card" id="hero-can-card">
+                <img id="hero-can-image" src="assets/images/monster-original.jpg"
+                  alt="Monster Original 500ml Energy Drink" class="hero-can-img" referrerpolicy="no-referrer" />
+              </div>
+            </div>
+            <div class="can-floor-shadow" aria-hidden="true"></div>
+          </div>
+
+          <!-- Right Showcase Panel (Reveals as Can Docks Left) -->
+          <div class="showcase-panel" id="showcase-panel">
+            <p class="showcase-meta" id="showcase-meta">Original · 500 ml · 160 mg Caffeine</p>
+            <h2 class="showcase-title" id="showcase-title">Monster Original</h2>
+            <p class="showcase-desc" id="showcase-desc">
+              The original Monster Energy drink. Punchy carbonated citrus-sweet flavor engineered
+              for marathon gaming sessions and heavy workloads.
+            </p>
+            <p class="showcase-notes" id="showcase-notes">
+              Sweet citrus zest · Smooth vanilla undertone · Crisp carbonation
+            </p>
+
+            <div class="showcase-price-row">
+              <span class="showcase-price mono-num" id="showcase-price">25.00 MAD</span>
+              <span class="showcase-stock">Chilled Stock · Ready to Ship</span>
+            </div>
+
+            <div class="showcase-actions">
+              <button type="button" class="btn btn-primary btn-glow" id="showcase-add-btn">
+                Add to Cart
+              </button>
+              <button type="button" class="btn btn-ghost" id="hero-inspect-btn">
+                Inspect Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Bottom Controls: Flavor Switcher & Metrics -->
+          <div class="hero-bottom-dock">
+            <div class="hero-flavor-switcher" role="group" aria-label="Switch featured flavor">
+              <button type="button" class="flavor-switch-btn is-active" data-hero-id="1">
+                Original
+              </button>
+              <button type="button" class="flavor-switch-btn" data-hero-id="2">
+                Ultra White
+              </button>
+              <button type="button" class="flavor-switch-btn" data-hero-id="3">
+                Mango Loco
+              </button>
+              <button type="button" class="flavor-switch-btn" data-hero-id="4">
+                Pipeline Punch
+              </button>
+              <button type="button" class="flavor-switch-btn" data-hero-id="5">
+                Ultra Paradise
+              </button>
+              <button type="button" class="flavor-switch-btn" data-hero-id="6">
+                Zero Sugar
+              </button>
+              <button type="button" class="flavor-switch-btn" data-hero-id="7">
+                Ultra Violet
+              </button>
+              <button type="button" class="flavor-switch-btn" data-hero-id="8">
+                Assault
+              </button>
+            </div>
+
+            <div class="hero-metrics-strip">
+              <a href="#products" class="hero-scroll-link">Shop All 8 Flavors &darr;</a>
+              <span aria-hidden="true">·</span>
+              <span><strong class="mono-num" data-counter="12400" data-suffix="+">0</strong> Cans Delivered</span>
+              <span aria-hidden="true">·</span>
+              <span><strong class="mono-num" data-counter="160" data-suffix=" mg">0</strong> Caffeine / Can</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+           3. PRODUCTS COLLECTION (Search, Category Filter, Sort, 3D Cards)
+           =================================================================== -->
+    <section class="products-section cinematic-section" id="products">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">OUR COLLECTION · PRICES IN MAD</p>
+            <h2 class="section-title">Choose Your <span class="neon-glow-text">Energy</span></h2>
+          </div>
+          <p class="section-lead">
+            Hover any flavor card to trigger its custom color glow and 3D tilt, inspect full
+            nutrition specs, or add straight to your cart.
+          </p>
+        </div>
+
+        <div class="catalog-toolbar" aria-label="Product filters">
+          <div class="search-box">
+            <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input type="search" id="searchInput" class="search-input" placeholder="Search your favorite drink..."
+              aria-label="Search products" />
+          </div>
+
+          <div class="sort-control">
+            <label for="categoryFilter" class="sr-only">Filter by category</label>
+            <select id="categoryFilter" class="sort-select" aria-label="Filter by category">
+              <option value="all">All Products</option>
+              <option value="Original">Original</option>
+              <option value="Ultra">Ultra</option>
+              <option value="Juice">Juice</option>
+            </select>
+          </div>
+
+          <div class="sort-control">
+            <label for="sortFilter" class="sr-only">Sort products</label>
+            <select id="sortFilter" class="sort-select" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="catalog-status-bar">
+          <span id="catalogCount" class="catalog-count">Showing 8 of 8 flavors</span>
+          <button type="button" id="resetFiltersBtn" class="text-action-btn" hidden>
+            Clear filters
+          </button>
+        </div>
+
+        <div class="products-container" id="productsContainer" aria-live="polite">
+          <!-- Products generated by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+           4. ABOUT SECTION & FORMULA SPECS
+           =================================================================== -->
+    <section class="about-section cinematic-section" id="about">
+      <div class="container story-grid">
+        <div class="story-content">
+          <p class="section-kicker">ABOUT OUR STORE</p>
+          <h2 class="section-title">More Than <span class="neon-glow-text">Energy</span></h2>
+          <p class="story-paragraph">
+            Explore a curated collection of energy drink flavors crafted for gamers, creators,
+            and late-night builders. Every 500 ml aluminum can is chilled and shipped across
+            Morocco with transparent MAD pricing.
+          </p>
+          <p class="story-paragraph">
+            Compare flavor profiles from classic citrus to zero-sugar frost and tropical juice
+            infusions, preview cans in 3D, and place a Cash on Delivery order request in seconds.
+          </p>
+          <div class="story-note">
+            <strong>Independent Training Showcase:</strong> This storefront is an independent web
+            project and is not affiliated with, endorsed by, or connected to Monster Beverage
+            Corporation.
+          </div>
+        </div>
+
+        <div class="specs-panel reveal-on-scroll">
+          <h3 class="specs-heading">Standard 500 ml Can Benchmark</h3>
+          <div class="specs-list">
+            <div class="spec-row">
+              <div class="spec-meta">
+                <span class="spec-name">Caffeine Content</span>
+                <span class="spec-value">160 mg</span>
+              </div>
+              <div class="spec-track">
+                <div class="spec-fill" style="--target-width: 82%"></div>
+              </div>
+            </div>
+
+            <div class="spec-row">
+              <div class="spec-meta">
+                <span class="spec-name">Taurine Amino Blend</span>
+                <span class="spec-value">2,000 mg</span>
+              </div>
+              <div class="spec-track">
+                <div class="spec-fill" style="--target-width: 90%"></div>
+              </div>
+            </div>
+
+            <div class="spec-row">
+              <div class="spec-meta">
+                <span class="spec-name">B-Vitamin Complex (B3 / B6 / B12)</span>
+                <span class="spec-value">250% NRV</span>
+              </div>
+              <div class="spec-track">
+                <div class="spec-fill" style="--target-width: 76%"></div>
+              </div>
+            </div>
+
+            <div class="spec-row">
+              <div class="spec-meta">
+                <span class="spec-name">Ultra Series Sugar Content</span>
+                <span class="spec-value">0.0 g</span>
+              </div>
+              <div class="spec-track">
+                <div class="spec-fill" style="--target-width: 100%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+         5. FOOTER
+         =================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#home" class="brand-wordmark">BEAST VAULT</a>
+      <p class="footer-copy">
+        &copy; 2026 Energy Beverage Store — Independent Training Project · Not affiliated with
+        Monster Beverage Corporation.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================
+         6. PRODUCT DETAILS MODAL (Gallery & Pack Selector)
+         =================================================================== -->
+  <div class="modal-backdrop" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-product-title"
+    hidden>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close-btn" id="close-product-modal" aria-label="Close product details">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          aria-hidden="true">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+
+      <div class="modal-body-grid">
+        <div class="modal-gallery">
+          <div class="modal-stage">
+            <img id="modal-main-img" src="" alt="" class="modal-main-img" referrerpolicy="no-referrer" />
+            <div class="modal-nutrition-view" id="modal-nutrition-view" hidden>
+              <h4>Per 500 ml Can Profile</h4>
+              <dl class="nutrition-table" id="modal-nutrition-list"></dl>
+            </div>
+          </div>
+
+          <div class="modal-thumbs" role="group" aria-label="Product gallery views">
+            <button type="button" class="thumb-btn is-active" data-view="studio">
+              Studio View
+            </button>
+            <button type="button" class="thumb-btn" data-view="macro">
+              Chilled Macro
+            </button>
+            <button type="button" class="thumb-btn" data-view="specs">
+              Nutrition Specs
+            </button>
+          </div>
+        </div>
+
+        <div class="modal-details">
+          <p class="modal-meta" id="modal-product-meta"></p>
+          <h2 class="modal-title" id="modal-product-title"></h2>
+          <p class="modal-description" id="modal-product-desc"></p>
+
+          <div class="modal-tasting-notes">
+            <span class="notes-label">Flavor Profile</span>
+            <p id="modal-product-notes"></p>
+          </div>
+
+          <div class="pack-selector">
+            <span class="notes-label">Select Pack Size</span>
+            <div class="pack-options" id="modal-pack-options">
+              <button type="button" class="pack-btn is-active" data-pack="1">Single Can</button>
+              <button type="button" class="pack-btn" data-pack="4">4-Pack (-5%)</button>
+              <button type="button" class="pack-btn" data-pack="12">12-Case (-12%)</button>
+            </div>
+          </div>
+
+          <div class="modal-purchase-bar">
+            <div>
+              <span class="modal-price-label">Pack Price</span>
+              <strong class="modal-price" id="modal-product-price">0.00 MAD</strong>
+            </div>
+
+            <div class="qty-stepper" aria-label="Quantity">
+              <button type="button" class="qty-btn" id="modal-qty-minus" aria-label="Decrease quantity">
+                -
+              </button>
+              <span class="qty-value" id="modal-qty-value">1</span>
+              <button type="button" class="qty-btn" id="modal-qty-plus" aria-label="Increase quantity">
+                +
+              </button>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-glow btn-full" id="modal-add-cart-btn">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+         7. SLIDE-OVER CART SIDEBAR & COD CHECKOUT
+         =================================================================== -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <aside class="cart-sidebar" id="cartSidebar" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="cart-header">
+      <div>
+        <h2 id="drawer-title">YOUR CART</h2>
+        <p class="drawer-subtitle" id="drawer-subtitle">Saved automatically</p>
+      </div>
+      <button type="button" id="closeCart" class="close-btn" aria-label="Close cart">&times;</button>
+    </div>
+
+    <!-- Cart Items View -->
+    <div class="drawer-view" id="cartItemsView">
+      <div id="cartItems" class="cart-items">
+        <p class="empty-cart">Your cart is empty.</p>
+      </div>
+
+      <div class="cart-footer" id="cartFooter">
+        <div class="summary-row summary-total">
+          <span>Total</span>
+          <strong id="cartTotal" class="mono-num">0.00 MAD</strong>
+        </div>
+        <button type="button" id="checkoutBtn" class="checkout-btn">CHECKOUT</button>
+      </div>
+    </div>
+
+    <!-- Checkout Form View -->
+    <div class="drawer-view" id="checkoutView" hidden>
+      <button type="button" class="back-link-btn" id="backToCartBtn">&larr; Back to Cart</button>
+      <form id="checkoutForm" class="checkout-form" novalidate>
+        <div class="form-group">
+          <label for="customerName">Full Name *</label>
+          <input type="text" id="customerName" placeholder="e.g. Karim El Idrissi" required />
+          <span class="field-error" id="errorName"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="customerPhone">Phone Number *</label>
+          <input type="tel" id="customerPhone" placeholder="e.g. 0612345678" required />
+          <span class="field-error" id="errorPhone"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="customerCity">City *</label>
+          <select id="customerCity" required>
+            <option value="">Select city...</option>
+            <option value="Casablanca">Casablanca</option>
+            <option value="Rabat">Rabat</option>
+            <option value="Marrakech">Marrakech</option>
+            <option value="Tangier">Tangier</option>
+            <option value="Agadir">Agadir</option>
+            <option value="Fes">Fes</option>
+            <option value="Other">Other City in Morocco</option>
+          </select>
+          <span class="field-error" id="errorCity"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="customerAddress">Delivery Address *</label>
+          <textarea id="customerAddress" rows="2" placeholder="Street, neighborhood & building" required></textarea>
+          <span class="field-error" id="errorAddress"></span>
+        </div>
+
+        <div class="form-group">
+          <span class="field-label">Payment Method *</span>
+          <div class="payment-method-grid" role="radiogroup" aria-label="Payment method">
+            <button type="button" class="payment-option-btn is-selected" data-payment="cod" aria-checked="true"
+              role="radio">
+              <span class="payment-option-title">Cash on Delivery</span>
+              <span class="payment-option-sub">Pay cash on arrival</span>
+            </button>
+            <button type="button" class="payment-option-btn" data-payment="bank" aria-checked="false" role="radio">
+              <span class="payment-option-title">Bank Payment</span>
+              <span class="payment-option-sub">Bank transfer / RIB</span>
+            </button>
+          </div>
+          <input type="hidden" id="paymentMethodInput" value="cod" />
+        </div>
+
+        <div class="bank-payment-fields" id="bankPaymentFields" hidden>
+          <div class="bank-rib-banner">
+            <span class="bank-rib-label">Store RIB (Moroccan Bank Transfer)</span>
+            <strong class="mono-num bank-rib-number">230 780 0000123456789012 34</strong>
+            <span class="bank-rib-holder">Account: BEAST VAULT STORE · CIH Bank</span>
+          </div>
+
+          <div class="form-group">
+            <label for="bankName">Your Bank *</label>
+            <select id="bankName">
+              <option value="">Select your bank...</option>
+              <option value="CIH Bank">CIH Bank</option>
+              <option value="Attijariwafa Bank">Attijariwafa Bank</option>
+              <option value="Bank of Africa (BMCE)">Bank of Africa (BMCE)</option>
+              <option value="Banque Populaire">Banque Populaire</option>
+              <option value="Société Générale Maroc">Société Générale Maroc</option>
+            </select>
+            <span class="field-error" id="errorBankName"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="bankHolderName">Account Holder Name *</label>
+            <input type="text" id="bankHolderName" placeholder="Name on the bank account" />
+            <span class="field-error" id="errorBankHolder"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="bankReference">Transfer Reference / Last 6 RIB Digits *</label>
+            <input type="text" id="bankReference" placeholder="e.g. VIR-894210 or 890123" />
+            <span class="field-error" id="errorBankRef"></span>
+          </div>
+        </div>
+
+        <div class="checkout-summary-box">
+          <div class="summary-row summary-total">
+            <span id="checkoutTotalLabel">Cash on Delivery Total</span>
+            <strong id="checkoutTotalAmount" class="mono-num">0.00 MAD</strong>
+          </div>
+          <p class="cod-disclosure" id="checkoutDisclosure">
+            No online payment is processed automatically. This saves your Cash on Delivery order request locally.
+          </p>
+        </div>
+
+        <button type="submit" class="checkout-btn">CONFIRM ORDER REQUEST</button>
+      </form>
+    </div>
+
+    <!-- Confirmation View -->
+    <div class="drawer-view" id="orderConfirmView" hidden>
+      <div class="confirmation-card">
+        <div class="confirmation-badge">Order Request Prepared</div>
+        <h3 class="confirmation-title" id="confirmRef">Reference #BV-0000</h3>
+        <p class="confirmation-copy" id="confirmCopy">
+          Your order request was saved locally. No online payment gateway was charged.
+        </p>
+        <div class="confirmation-details" id="confirmDetails"></div>
+        <button type="button" class="checkout-btn" id="continueShoppingBtn">
+          CONTINUE BROWSING
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================================================================
+         8. LOGIN & REGISTER MODAL
+         =================================================================== -->
+  <div class="modal-backdrop" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
+    <div class="modal-dialog modal-dialog--compact">
+      <button type="button" class="modal-close-btn" id="close-auth-modal" aria-label="Close authentication dialog">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          aria-hidden="true">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+
+      <div class="modal-header-compact">
+        <p class="modal-meta">BEAST VAULT ACCOUNT</p>
+        <h2 class="modal-title" id="auth-modal-title">Sign In</h2>
+      </div>
+
+      <div class="modal-tabs" role="tablist" aria-label="Account mode">
+        <button type="button" class="modal-tab-btn is-active" id="authTabLogin" data-auth-tab="login" role="tab"
+          aria-selected="true">
+          Login
+        </button>
+        <button type="button" class="modal-tab-btn" id="authTabRegister" data-auth-tab="register" role="tab"
+          aria-selected="false">
+          Register
+        </button>
+      </div>
+
+      <form id="authForm" class="checkout-form" novalidate>
+        <div class="form-group" id="authNameGroup" hidden>
+          <label for="authFullName">Full Name *</label>
+          <input type="text" id="authFullName" placeholder="e.g. Salma Benali" />
+          <span class="field-error" id="errorAuthName"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="authEmail">Email Address *</label>
+          <input type="email" id="authEmail" placeholder="you@example.com" required />
+          <span class="field-error" id="errorAuthEmail"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="authPassword">Password *</label>
+          <input type="password" id="authPassword" placeholder="Minimum 6 characters" required />
+          <span class="field-error" id="errorAuthPassword"></span>
+        </div>
+
+        <p class="form-banner-error" id="authFormError" hidden></p>
+
+        <button type="submit" class="btn btn-primary btn-glow btn-full" id="authSubmitBtn">
+          Sign In
+        </button>
+
+        <p class="auth-local-note">
+          Accounts and sessions are saved locally in your browser via localStorage.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+         9. ADMIN DASHBOARD MODAL (Products, Orders, Users)
+         =================================================================== -->
+  <div class="modal-backdrop" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title"
+    hidden>
+    <div class="modal-dialog modal-dialog--wide">
+      <button type="button" class="modal-close-btn" id="close-admin-modal" aria-label="Close admin panel">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          aria-hidden="true">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+
+      <div class="admin-header-bar">
+        <div>
+          <p class="modal-meta">STORE MANAGEMENT · LOCALSTORAGE</p>
+          <h2 class="modal-title" id="admin-modal-title">Admin Dashboard</h2>
+        </div>
+        <div class="admin-summary-metrics" id="adminSummaryMetrics">
+          <span><strong class="mono-num" id="adminStatProducts">0</strong> Flavors</span>
+          <span aria-hidden="true">·</span>
+          <span><strong class="mono-num" id="adminStatOrders">0</strong> Orders</span>
+          <span aria-hidden="true">·</span>
+          <span><strong class="mono-num" id="adminStatUsers">0</strong> Users</span>
+        </div>
+      </div>
+
+      <div class="modal-tabs" role="tablist" aria-label="Admin sections">
+        <button type="button" class="modal-tab-btn is-active" data-admin-tab="products" role="tab" aria-selected="true">
+          Products
+        </button>
+        <button type="button" class="modal-tab-btn" data-admin-tab="orders" role="tab" aria-selected="false">
+          Orders
+        </button>
+        <button type="button" class="modal-tab-btn" data-admin-tab="users" role="tab" aria-selected="false">
+          Registered Users
+        </button>
+      </div>
+
+      <!-- Admin Tab 1: Products CRUD -->
+      <div class="admin-tab-panel" id="adminPanelProducts">
+        <div class="admin-products-layout">
+          <form id="adminProductForm" class="admin-form-card" novalidate>
+            <div class="admin-form-top">
+              <h3 id="adminProductFormTitle">Add New Product</h3>
+              <button type="button" class="text-action-btn" id="adminCancelEditBtn" hidden>
+                Cancel edit
+              </button>
+            </div>
+            <input type="hidden" id="adminEditProductId" value="" />
+
+            <div class="form-group">
+              <label for="adminProdName">Product Name *</label>
+              <input type="text" id="adminProdName" placeholder="e.g. Monster Nitro Cosmic" required />
+            </div>
+
+            <div class="admin-form-row">
+              <div class="form-group">
+                <label for="adminProdCategory">Category *</label>
+                <select id="adminProdCategory">
+                  <option value="Original">Original</option>
+                  <option value="Ultra">Ultra</option>
+                  <option value="Juice">Juice</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="adminProdPrice">Price (MAD) *</label>
+                <input type="number" id="adminProdPrice" min="1" step="0.5" value="28" required />
+              </div>
+            </div>
+
+            <div class="admin-form-row">
+              <div class="form-group">
+                <label for="adminProdImage">Product Image</label>
+                <select id="adminProdImage">
+                  <option value="assets/images/monster-original.jpg">Original Can</option>
+                  <option value="assets/images/monster-ultra-zero.jpg">Ultra White Can</option>
+                  <option value="assets/images/monster-mango-loco.jpg">Mango Loco Can</option>
+                  <option value="assets/images/monster-pipeline-punch.jpg">Pipeline Punch Can</option>
+                  <option value="assets/images/monster-ultra-paradise.jpg">Ultra Paradise Can</option>
+                  <option value="assets/images/monster-nitro.jpg">Zero Sugar / Nitro Can</option>
+                  <option value="assets/images/monster-ultra-violet.jpg">Ultra Violet Can</option>
+                  <option value="assets/images/monster-assault.jpg">Assault Can</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="adminProdGlow">Neon Glow Color</label>
+                <select id="adminProdGlow">
+                  <option value="156, 255, 0">Monster Green (#9CFF00)</option>
+                  <option value="226, 232, 240">Ice Silver (#E2E8F0)</option>
+                  <option value="255, 157, 0">Mango Amber (#FF9D00)</option>
+                  <option value="255, 90, 158">Pipeline Pink (#FF5A9E)</option>
+                  <option value="0, 219, 165">Island Mint (#00DBA5)</option>
+                  <option value="163, 230, 53">Acid Lime (#A3E635)</option>
+                  <option value="168, 85, 247">Ultra Violet (#A855F7)</option>
+                  <option value="239, 68, 68">Assault Crimson (#EF4444)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="adminProdDesc">Description *</label>
+              <input type="text" id="adminProdDesc" placeholder="Short tasting description" required />
+            </div>
+
+            <p class="form-banner-error" id="adminProductError" hidden></p>
+
+            <button type="submit" class="btn btn-primary btn-full" id="adminSaveProductBtn">
+              Save Product
+            </button>
+          </form>
+
+          <div class="admin-list-column">
+            <div class="admin-list-header">
+              <h3>Catalog Items</h3>
+              <button type="button" class="text-action-btn" id="adminResetCatalogBtn">
+                Reset Default Catalog
+              </button>
+            </div>
+            <div class="admin-items-list" id="adminProductsList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Tab 2: Orders Management -->
+      <div class="admin-tab-panel" id="adminPanelOrders" hidden>
+        <div class="admin-list-header">
+          <h3>Customer Orders</h3>
+          <button type="button" class="text-action-btn" id="adminClearOrdersBtn">
+            Clear All Orders
+          </button>
+        </div>
+        <div class="admin-orders-list" id="adminOrdersList"></div>
+      </div>
+
+      <!-- Admin Tab 3: Registered Users -->
+      <div class="admin-tab-panel" id="adminPanelUsers" hidden>
+        <div class="admin-list-header">
+          <h3>Registered Accounts</h3>
+        </div>
+        <div class="admin-users-list" id="adminUsersList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js" defer></script>
+</body>
+
+</html>
